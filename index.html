@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación - Agasajo de Año Nuevo</title>
+
+  <!-- FUENTES DE GOOGLE (EDITAR: cambia tipografías aquí si quieres) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       EDITAR: VARIABLES GENERALES (COLORES, FUENTES Y TAMAÑOS)
+       ========================================================= */
+    :root {
+      --fondo-imagen: url("img/fondo.jpg"); /* Fondo único de toda la página */
+      --color-overlay: rgba(10, 10, 12, 0.55); /* Oscurece un poco el fondo para leer mejor */
+      --color-texto: #f6efe2;
+      --color-dorado: #e5b84b;
+      --color-panel: rgba(18, 18, 22, 0.78);
+
+      --fuente-texto: "Montserrat", sans-serif;
+      --fuente-titulo: "Great Vibes", cursive;
+      --fuente-contador: "Cinzel Decorative", serif;
+
+      --tamano-titulo-seccion: 1.8rem;
+      --tamano-texto: 1rem;
+      --tamano-numero-contador: 2.2rem;
+      --color-contador: #f3c65f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--fuente-texto);
+      color: var(--color-texto);
+      /* Fondo único fijo/continuo */
+      background-image: linear-gradient(var(--color-overlay), var(--color-overlay)), var(--fondo-imagen);
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      padding: 24px 14px 90px;
+    }
+
+    .invitacion {
+      width: 100%;
+      max-width: 480px; /* Ancho tipo tarjeta vertical móvil/escritorio */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .img-bloque {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+    }
+
+    .divisor {
+      width: 78%;
+      max-width: 320px;
+      height: auto;
+    }
+
+    .cuadro-texto {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: var(--tamano-texto);
+      line-height: 1.5;
+    }
+
+    .titulo-dorado {
+      font-family: var(--fuente-titulo);
+      font-size: var(--tamano-titulo-seccion);
+      color: var(--color-dorado);
+      margin: 6px 0 2px;
+    }
+
+    /* =========================================================
+       CUENTA REGRESIVA (EDITABLE DESDE CSS Y DESDE JS)
+       ========================================================= */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--color-panel);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+    }
+
+    .cd-item span {
+      display: block;
+      font-family: var(--fuente-contador);
+      font-size: var(--tamano-numero-contador);
+      color: var(--color-contador);
+      line-height: 1.1;
+    }
+
+    .cd-item small {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+    }
+
+    /* =========================================================
+       GOOGLE MAPS
+       ========================================================= */
+    .mapa-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      background: var(--color-panel);
+    }
+
+    .mapa-wrap iframe {
+      width: 100%;
+      height: 240px;
+      border: 0;
+      display: block;
+    }
+
+    /* =========================================================
+       CONFIRMACIÓN DE ASISTENCIA
+       ========================================================= */
+    .rsvp-box {
+      width: 100%;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--color-panel);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rsvp-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .btn-confirmar {
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f3c65f, #b9851e);
+      color: #141414;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .estado-envio {
+      min-height: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Botón flotante de audio */
+    #btn-audio {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 9999;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 184, 75, 0.6);
+      background: rgba(15, 15, 18, 0.9);
+      color: #f6efe2;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .logo-empresa {
+      width: 100%;
+      max-width: 180px; /* Cambia este número si lo quieres más grande o más chico */
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO DE FONDO (se intenta activar en el primer clic/toque en pantalla) -->
+  <audio id="musica-fondo" src="musica.mp3" loop preload="auto"></audio>
+  <button id="btn-audio" type="button">🔊 Activar música</button>
+
+  <main class="invitacion">
+
+    <!-- 1. IMAGEN PNG SUPERIOR -->
+    <img class="img-bloque" src="img/superior.png" alt="Encabezado de invitación">
+
+    <!-- LOGO DE LA EMPRESA (nuevo) -->
+    <img class="logo-empresa" src="img/logo-empresa.png" alt="Logo de Cámara Producciones">
+
+    <!-- 2. CUADRO DE TEXTO INICIAL -->
+    <section class="cuadro-texto">
+      <p>Tenemos el agrado de invitarle a compartir un momento especial y celebrar juntos el inicio de un nuevo año.</p>
+    </section>
+
+    <!-- 3. IMAGEN PNG LÍNEA DIVISORA -->
+    <img class="divisor" src="img/divisor.png" alt="Línea divisora">
+
+    <!-- 4. CUADRO DE TEXTO "FECHA" -->
+    <h2 class="titulo-dorado">Fecha</h2>
+
+    <!-- 5. IMAGEN PNG DE LA FECHA -->
+    <img class="img-bloque" src="img/fecha.png" alt="01/01/27">
+
+    <!-- 6. CUADRO DE TEXTO "FALTAN" -->
+    <h2 class="titulo-dorado">Faltan</h2>
+
+    <!-- 7. CUENTA REGRESIVA CONFIGURABLE -->
+    <section class="countdown" aria-label="Cuenta regresiva">
+      <div class="cd-item"><span id="cd-dias">00</span><small>Días</small></div>
+      <div class="cd-item"><span id="cd-horas">00</span><small>Horas</small></div>
+      <div class="cd-item"><span id="cd-min">00</span><small>Minutos</small></div>
+      <div class="cd-item"><span id="cd-seg">00</span><small>Segundos</small></div>
+    </section>
+
+    <!-- 8. CUADRO DE TEXTO "HORA" -->
+    <h2 class="titulo-dorado">Hora</h2>
+
+    <!-- 9. IMAGEN PNG DE LA HORA -->
+    <img class="img-bloque" src="img/hora.png" alt="12:30 pm">
+
+    <!-- 10. CUADRO DE TEXTO "LUGAR" -->
+    <h2 class="titulo-dorado">Lugar</h2>
+    <p class="cuadro-texto">Oficina Cámara Producciones</p>
+
+    <!-- 11. GOOGLE MAPS INCRUSTADO (EDITAR: pega tu enlace de "Insertar un mapa") -->
+    <div class="mapa-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d239.078381239116!2d-68.13024032860997!3d-16.513264628887665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f21002ef08e93%3A0xef716b222e690793!2sC%C3%A1mara%20Producciones!5e0!3m2!1ses-419!2sbo!4v1798574008515!5m2!1ses-419!2sbo" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+
+    <!-- 12. CUADRO DE TEXTO FINAL -->
+    <section class="cuadro-texto">
+      <p>"Nos llena de ilusión recibir el 2027 juntos. Nosotros preparamos el lugar, la música y la buena vibra; para completar la celebración, traigan su bebida predilecta para disfrutar y compartir."</p>
+    </section>
+
+    <!-- 13. IMAGEN PNG INFERIOR -->
+    <img class="img-bloque" src="img/inferior.png" alt="Cierre de invitación">
+
+    <!-- 14. CONFIRMACIÓN DE ASISTENCIA -> GOOGLE SHEETS (EXCEL) -->
+    <form class="rsvp-box" id="form-rsvp">
+      <label for="nombre-completo"><strong>Confirma tu asistencia</strong></label>
+      <input
+        id="nombre-completo"
+        name="nombre"
+        type="text"
+        placeholder="Escribe tu nombre completo"
+        required
+      />
+      <button class="btn-confirmar" type="submit">Confirmar asistencia</button>
+      <div class="estado-envio" id="estado-rsvp" aria-live="polite"></div>
+    </form>
+
+  </main>
+
+  <script>
+    /* =========================================================
+       EDITAR: CONFIGURACIÓN DE LA CUENTA REGRESIVA
+       Formato: "AAAA-MM-DDTHH:MM:SS-04:00" (ajusta tu zona horaria)
+       ========================================================= */
+    const FECHA_OBJETIVO = new Date("2027-01-01T12:30:00-04:00").getTime();
+
+    function actualizarContador() {
+      const ahora = Date.now();
+      const diff = Math.max(0, FECHA_OBJETIVO - ahora);
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const segs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-dias").textContent = String(dias).padStart(2, "0");
+      document.getElementById("cd-horas").textContent = String(horas).padStart(2, "0");
+      document.getElementById("cd-min").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-seg").textContent = String(segs).padStart(2, "0");
+    }
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+
+    /* =========================================================
+       AUDIO AL PRIMER CLIC / TOQUE EN CUALQUIER PARTE
+       ========================================================= */
+    const audio = document.getElementById("musica-fondo");
+    const btnAudio = document.getElementById("btn-audio");
+    let audioActivado = false;
+
+    function syncAudioUI() {
+      btnAudio.textContent = audio.paused ? "🔊 Activar música" : "⏸ Pausar música";
+    }
+
+    async function activarAudioGlobal() {
+      if (audioActivado) return;
+      try {
+        await audio.play();
+        audioActivado = true;
+        document.removeEventListener("pointerdown", activarAudioGlobal, true);
+        syncAudioUI();
+      } catch (_) {}
+    }
+
+    document.addEventListener("pointerdown", activarAudioGlobal, true);
+
+    btnAudio.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      audioActivado = true;
+      if (audio.paused) await audio.play();
+      else audio.pause();
+      syncAudioUI();
+    });
+
+    /* =========================================================
+       EDITAR: URL DEL WEB APP DE GOOGLE APPS SCRIPT (HOJA DE CÁLCULO)
+       ========================================================= */
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbweSizhMoqMq5OA5NwMymcdHars0_mFCTK1B8QYnoROMjYVUwdq22mwGCW79SdiqxVi/exec";
+
+    const formRsvp = document.getElementById("form-rsvp");
+    const estadoRsvp = document.getElementById("estado-rsvp");
+
+    formRsvp.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre-completo").value.trim();
+      if (!nombre) return;
+
+      if (URL_APPS_SCRIPT.includes("PEGA_AQUI")) {
+        estadoRsvp.textContent = "Configura primero la URL de Google Sheets en el código.";
+        return;
+      }
+
+      estadoRsvp.textContent = "Guardando confirmación...";
+      try {
+        const body = new URLSearchParams({ nombre, fecha: new Date().toISOString() });
+        await fetch(URL_APPS_SCRIPT, {
+          method: "POST",
+          mode: "no-cors",
+          body
+        });
+        estadoRsvp.textContent = "¡Gracias! Tu asistencia quedó registrada.";
+        formRsvp.reset();
+      } catch (_) {
+        estadoRsvp.textContent = "No se pudo enviar. Intenta nuevamente.";
+      }
+    });
+  </script>
+</body>
+</html>
